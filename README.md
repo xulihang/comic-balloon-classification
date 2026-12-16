@@ -82,3 +82,36 @@ e2e 掉分主要来自分割：合成图里密齿的 spiky / 小尺度的 cloud 
 - `evaluate.py` — 合成数据上的 mask / e2e 评估
 - `synth_data/` — 生成的测试数据（`--per-class 12 --seed 2`）
 - `output/` — `classify.py` 输出的标注图
+
+## 参考文献与链接
+
+### 气泡类型调研
+
+- **Speech balloon — Wikipedia**: https://en.m.wikipedia.org/w/index.php?title=Speech_balloon&oldid=1064346110
+  — 对话气泡/思考气泡/喊叫气泡的区分，椭圆+尾巴、云朵+小圆点、矩形无尾等约定。
+- **對話框 (漫畫) — 维基百科**: https://zh.wikipedia.org/zh/%E5%B0%8D%E8%A9%B1%E6%A1%86_(%E6%BC%AB%E7%95%AB)
+  — 中日漫画对话框分类：椭圆/矩形+尖角、波浪边（紧张）、锯齿边（惊叹）等。
+- **CLIP STUDIO TIPS — 制作网络漫画：故事板及其组成部分**: https://tips.clip-studio.com/zh-cn/articles/10886
+  — 列出对话、思想、旁白框、耳语虚线、喊叫锯齿、机器人棱角、破碎、重叠共享、风格化等气泡。
+- **CLIP STUDIO TIPS — Understanding Storyboard and the Component "Webtoon"**: https://tips.clip-studio.com/en-us/articles/10886
+  — 同上英文版。
+- **MediBang Paint — Manga Tutorial for Beginners 08: frames and speech bubbles**: https://medibangpaint.com/en/use/2021/11/mangatutorialforbeginners08/
+  — 日漫气泡的绘制与类型（圆形、云朵、爆炸、虚线等）。
+- **フキダシとは — Weblio 辞書**: https://www.weblio.jp/content/%e3%83%95%e3%82%ad%e3%83%80%e3%82%b7
+  — 日文「フキダシ」词条：角形无尾（美漫旁白）、云朵思考框、ウニフラッシュ（放射短线）等。
+- **A Study on 'Speech Pockets' in Comics: Focus on Formability — KCI**: https://kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003004755
+  — 论文：基本形状（圆形、方形、椭圆形、带刺形）及混合型气泡。
+- **NICELIA NUNES AZEVEDO PEREIRA — linguagem dos quadrinhos (UFS)**: https://ri.ufs.br/bitstream/riufs/11141/2/NICELIA_NUNES_AZEVEDO_PEREIRA.pdf
+  — 葡萄牙语论文：balão-fala / -pensamento / -cochicho / -berro / -trêmulo / -de-linhas-quebradas 等按功能分类。
+- **你知道吗？漫画中的对话框居然有如此悠久的历史 — 百度百科 TA 说**: https://wapbaike.baidu.com/tashuo/browse/content?id=b8afdc4418a78938626eb73c
+  — 对话框历史，日文「吹き出し」，肉声型/非肉声型，气球形、云形、波浪形、放射形等。
+- **漫画对白气泡生成器 — ComicStory AI**: https://comicstoryai.com/zh/comic-speech-bubble-generator
+  — 6 种气泡样式（椭圆对话、暖黄旁白框、日漫竖排、虚线耳语、锯齿呐喊、云朵思考）。
+
+### 分割模型与依赖
+
+- **BubblePop（bubble-pop）**: https://github.com/letmutex/bubble-pop
+  — 漫画气泡分割模型（UNet + MobileNetV3-Small，0.93M 参数），本项目的分割前端。
+- **Manga109**: http://www.manga109.org/ — 日本漫画数据集（被 bubble-pop 参考文献中提及的 manga109-segmentation-bubble 所基于）。
+- **OpenCV**: https://opencv.org/ — 轮廓、多边形近似、凸包、矩、距离变换等几何特征。
+- **PyTorch**: https://pytorch.org/ — 运行 bubble-pop 模型推理。
